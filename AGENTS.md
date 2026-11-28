@@ -1,6 +1,6 @@
-# Working on QingTie
+# Working on RY Clipboard
 
-QingTie（青贴）is a native Windows text clipboard picker. Read `README.md` for the product and `docs/AGENT_INSTALL.md` to install or operate an existing release. This file guides agents modifying the repository.
+RY Clipboardis a native Windows text clipboard picker. Read `README.md` for the product and `docs/AGENT_INSTALL.md` to install or operate an existing release. This file guides agents modifying the repository.
 
 ## Product contract
 
@@ -33,7 +33,7 @@ From the repository root in PowerShell:
 .\build.ps1
 ```
 
-The script puts .NET's CLI home in `.buildhome`, runs data/storage and offscreen WPF checks, publishes to `发布/青贴`, and creates the ZIP. Results and a synthetic UI preview go to `artifacts/`. The working directory must remain the repository root for test output paths.
+The script puts .NET's CLI home in `.buildhome`, runs data/storage and offscreen WPF checks, publishes to `发布/RYClipboard`, and creates the ZIP. Results and a synthetic UI preview go to `artifacts/`. The working directory must remain the repository root for test output paths.
 
 If execution policy blocks local scripts, use a process-scoped invocation rather than changing machine policy:
 
@@ -46,7 +46,7 @@ For a compile-only iteration:
 ```powershell
 $env:DOTNET_CLI_HOME = Join-Path (Get-Location) '.buildhome'
 $env:MSBuildEnableWorkloadResolver = 'false'
-dotnet build .\QingTie.csproj -c Release -p:NuGetAudit=false
+dotnet build .\RYClipboard.csproj -c Release -p:NuGetAudit=false
 ```
 
 Use a separate process for each WPF test mode. WPF permits only one Application instance per AppDomain. Offscreen layout tests do not prove cross-process paste behavior.
@@ -58,12 +58,12 @@ Build and run the dedicated desktop regression on an unlocked, interactive Windo
 ```powershell
 $env:DOTNET_CLI_HOME = Join-Path (Get-Location) '.buildhome'
 $env:MSBuildEnableWorkloadResolver = 'false'
-dotnet build .\Tests\Target\QingTie.Target.csproj -c Release -p:NuGetAudit=false
+dotnet build .\Tests\Target\RYClipboard.Target.csproj -c Release -p:NuGetAudit=false
 dotnet build .\Tests\DesktopRunner\DesktopRunner.csproj -c Release -p:NuGetAudit=false
-Start-Process .\Tests\DesktopRunner\bin\Release\net10.0-windows\QingTie.Tests.exe
+Start-Process .\Tests\DesktopRunner\bin\Release\net10.0-windows\RYClipboard.Tests.exe
 ```
 
-If Windows refuses foreground activation, activate only the fixture window titled `青贴 · 粘贴验证靶场`. The runner will continue. Read `artifacts/desktop-verification.txt`; require the final `RESULT: PASS`. Launch success, exit code zero, a changed clipboard, or a nonzero SendInput return value alone are not sufficient.
+If Windows refuses foreground activation, activate only the fixture window titled `RY Clipboard · 粘贴验证靶场`. The runner will continue. Read `artifacts/desktop-verification.txt`; require the final `RESULT: PASS`. Launch success, exit code zero, a changed clipboard, or a nonzero SendInput return value alone are not sufficient.
 
 The current runner tests generic Ctrl+V injection with a RichTextBox. It verifies copies A/B/C, actual older/middle item insertion, global shortcut, caret placement, original-position multiline Unicode insertion, self-paste exclusions, privacy flag and header dragging. When changing the standard-edit WM_PASTE path, also run the fixture without `--generic` (adjust the fixture launch arguments in the test when necessary). Restore the intended test mode afterward.
 
@@ -77,8 +77,9 @@ Testing changes the system clipboard and temporarily uses foreground keyboard/mo
 - Respect clipboard privacy formats and excluded process names. No network requests from the app.
 - Keep current-user DPAPI, atomic replacement, serialized saves, history/character caps, bounded accessibility and clipboard retries.
 - Never read or upload `%LOCALAPPDATA%\QingTie`, clipboard history, diagnostic logs or user text for ordinary development. Use `--data-dir` for isolated runs. Production single-instance coordination remains per user, even with this option; use the fixture runner for parallel testing.
+- The history directory, mutex/event names and autostart value key intentionally retain legacy identifiers so upgrading the product name preserves existing history/settings and prevents parallel old/new instances. Do not rename those persistence identifiers without an explicit migration plan.
 - Never commit `artifacts/`, `发布/`, `.buildhome/`, any `bin/obj`, credentials, `.env`, `*.dat` or logs. The only screenshot committed under `docs/images/` uses synthetic example text.
 
 ## Release
 
-Keep `QingTie.csproj`, `build.ps1`, installer defaults and documented version/asset names in sync. Run the relevant checks, publish the entire framework-dependent folder as `QingTie-<version>-win-x64.zip`, and upload `SHA256SUMS.txt` beside it on the GitHub Release. Do not claim the ZIP includes .NET or is a self-contained executable. Do not silently stop running production instances or overwrite an installed version during an unrelated development task.
+Keep `RYClipboard.csproj`, `build.ps1`, installer defaults and documented version/asset names in sync. Run the relevant checks, publish the entire framework-dependent folder as `RYClipboard-<version>-win-x64.zip`, and upload `SHA256SUMS.txt` beside it on the GitHub Release. Do not claim the ZIP includes .NET or is a self-contained executable. Do not silently stop running production instances or overwrite an installed version during an unrelated development task.

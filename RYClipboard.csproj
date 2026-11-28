@@ -6,17 +6,19 @@
     <UseWindowsForms>true</UseWindowsForms>
     <Nullable>enable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
-    <AssemblyName>QingTie</AssemblyName>
-    <RootNamespace>QingTie</RootNamespace>
-    <Version>2.0.0</Version>
+    <AssemblyName>RYClipboard</AssemblyName>
+    <AssemblyTitle>RY Clipboard</AssemblyTitle>
+    <Product>RY Clipboard</Product>
+    <RootNamespace>RYClipboard</RootNamespace>
+    <Version>2.0.1</Version>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <ApplicationIcon>Assets\QingTie.ico</ApplicationIcon>
+    <ApplicationIcon>Assets\RYClipboard.ico</ApplicationIcon>
     <PublishTrimmed>false</PublishTrimmed>
     <DebugType>none</DebugType>
     <InvariantGlobalization>false</InvariantGlobalization>
   </PropertyGroup>
   <ItemGroup>
     <Compile Remove="Tests\**;tools\**" />
-    <EmbeddedResource Include="Assets\QingTie.ico" />
+    <EmbeddedResource Include="Assets\RYClipboard.ico" />
   </ItemGroup>
 </Project>

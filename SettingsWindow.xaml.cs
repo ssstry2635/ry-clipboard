@@ -5,7 +5,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using Microsoft.Win32;
 
-namespace QingTie;
+namespace RYClipboard;
 
 public partial class SettingsWindow : Window
 {
@@ -13,6 +13,8 @@ public partial class SettingsWindow : Window
     private readonly MainWindow main;
     private Hotkey open;
     private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
+    // Preserve the stored preference; saving it updates the executable path to the renamed build.
+    private const string AutostartValueName = "QingTie";
     public SettingsWindow(Settings settings, MainWindow main)
     {
         InitializeComponent();
@@ -20,7 +22,7 @@ public partial class SettingsWindow : Window
         OpenKeyBox.Text = open.ToString();
         SelectTag(LimitBox, settings.HistoryLimit); SelectTag(DaysBox, settings.RetentionDays);
         SaveHistoryBox.IsChecked = settings.SaveHistory; ExcludedBox.Text = settings.ExcludedApps;
-        try { using var key = Registry.CurrentUser.OpenSubKey(RunKey); AutostartBox.IsChecked = key?.GetValue("QingTie") is string; }
+        try { using var key = Registry.CurrentUser.OpenSubKey(RunKey); AutostartBox.IsChecked = key?.GetValue(AutostartValueName) is string; }
         catch (System.Security.SecurityException) { AutostartBox.IsEnabled = false; }
     }
     private static void SelectTag(ComboBox box, int value)
@@ -59,9 +61,9 @@ public partial class SettingsWindow : Window
                 if (AutostartBox.IsChecked == true)
                 {
                     var executable = Environment.ProcessPath ?? throw new IOException("Executable unavailable");
-                    key.SetValue("QingTie", $"\"{executable}\" --background");
+                    key.SetValue(AutostartValueName, $"\"{executable}\" --background");
                 }
-                else key.DeleteValue("QingTie", false);
+                else key.DeleteValue(AutostartValueName, false);
             }
         }
         catch (Exception error) when (error is UnauthorizedAccessException or System.Security.SecurityException or IOException)

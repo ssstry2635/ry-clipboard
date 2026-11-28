@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0-windows</TargetFramework><UseWPF>true</UseWPF><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><AssemblyName>RYClipboard.Tests</AssemblyName></PropertyGroup>
+  <ItemGroup><ProjectReference Include="..\RYClipboard.csproj"/><Compile Remove="Target\**;DesktopRunner\**"/></ItemGroup>
+</Project>

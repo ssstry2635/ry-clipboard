@@ -5,7 +5,7 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using System.Threading.Tasks;
 
-namespace QingTie;
+namespace RYClipboard;
 
 internal static class UserEncryption
 {
@@ -22,7 +22,7 @@ internal static class UserEncryption
         try
         {
             Marshal.Copy(input, 0, blob.Data, input.Length);
-            bool ok = protect ? CryptProtectData(ref blob, "QingTie", IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, 1, out output)
+            bool ok = protect ? CryptProtectData(ref blob, "RYClipboard", IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, 1, out output)
                 : CryptUnprotectData(ref blob, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, 1, out output);
             if (!ok) throw new CryptographicException(Marshal.GetLastWin32Error());
             var result = new byte[output.Length];

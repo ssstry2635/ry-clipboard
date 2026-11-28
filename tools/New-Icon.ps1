@@ -24,7 +24,7 @@ foreach ($size in @(16, 32, 48, 256)) {
     $pngs += ,@($size, $memory.ToArray())
     $memory.Dispose(); $path.Dispose(); $pale.Dispose(); $white.Dispose(); $background.Dispose(); $graphics.Dispose(); $bitmap.Dispose()
 }
-$file = [System.IO.File]::Create((Join-Path $assetDirectory 'QingTie.ico'))
+$file = [System.IO.File]::Create((Join-Path $assetDirectory 'RYClipboard.ico'))
 $writer = [System.IO.BinaryWriter]::new($file)
 $writer.Write([uint16]0); $writer.Write([uint16]1); $writer.Write([uint16]$pngs.Count)
 $offset = 6 + 16 * $pngs.Count

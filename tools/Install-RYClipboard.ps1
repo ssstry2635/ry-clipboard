@@ -1,24 +1,24 @@
 ﻿[CmdletBinding(SupportsShouldProcess = $true, ConfirmImpact = 'Low')]
 param(
     [ValidatePattern('^v\d+\.\d+\.\d+$')]
-    [string]$Version = 'v2.0.0',
-    [string]$InstallDirectory = (Join-Path $env:LOCALAPPDATA 'Programs\QingTie'),
+    [string]$Version = 'v2.0.1',
+    [string]$InstallDirectory = (Join-Path $env:LOCALAPPDATA 'Programs\RYClipboard'),
     [switch]$Launch
 )
 
 $ErrorActionPreference = 'Stop'
 if ($env:OS -ne 'Windows_NT' -or -not [Environment]::Is64BitOperatingSystem -or -not [Environment]::Is64BitProcess) {
-    throw 'QingTie requires Windows x64 and a 64-bit PowerShell process.'
+    throw 'RYClipboard requires Windows x64 and a 64-bit PowerShell process.'
 }
 $InstallDirectory = [System.IO.Path]::GetFullPath($InstallDirectory)
 if ($InstallDirectory.TrimEnd('\') -eq [System.IO.Path]::GetPathRoot($InstallDirectory).TrimEnd('\')) {
     throw 'Choose an application folder, not a drive root.'
 }
-$historyDirectory = Join-Path $env:LOCALAPPDATA 'QingTie'
+$historyDirectory = Join-Path $env:LOCALAPPDATA 'QingTie' # Stable history location, retained for upgrades.
 if ($InstallDirectory.TrimEnd('\').Equals($historyDirectory.TrimEnd('\'), [StringComparison]::OrdinalIgnoreCase)) {
     throw 'The history directory is not an application installation directory.'
 }
-if (-not $PSCmdlet.ShouldProcess($InstallDirectory, "Download and install QingTie $Version; launch=$Launch")) { return }
+if (-not $PSCmdlet.ShouldProcess($InstallDirectory, "Download and install RYClipboard $Version; launch=$Launch")) { return }
 
 $dotnetCommand = Get-Command dotnet -ErrorAction SilentlyContinue
 if (-not $dotnetCommand) { throw 'Install .NET Desktop Runtime 10 x64 first: https://dotnet.microsoft.com/download/dotnet/10.0' }
@@ -26,16 +26,16 @@ $runtimeList = & $dotnetCommand.Source --list-runtimes
 if ($LASTEXITCODE -ne 0 -or -not ($runtimeList -match '^Microsoft\.WindowsDesktop\.App 10\.')) {
     throw 'Missing .NET Desktop Runtime 10 x64. The plain .NET/ASP.NET runtime is not enough: https://dotnet.microsoft.com/download/dotnet/10.0'
 }
-$executable = Join-Path $InstallDirectory 'QingTie.exe'
-$running = Get-Process -Name QingTie -ErrorAction SilentlyContinue | Where-Object {
+$executable = Join-Path $InstallDirectory 'RYClipboard.exe'
+$running = Get-Process -Name RYClipboard -ErrorAction SilentlyContinue | Where-Object {
     try { $_.Path -and $_.Path.Equals($executable, [StringComparison]::OrdinalIgnoreCase) } catch { $false }
 }
-if ($running) { throw 'QingTie is running from this folder. Exit it from the system tray, then retry. History will be preserved.' }
+if ($running) { throw 'RYClipboard is running from this folder. Exit it from the system tray, then retry. History will be preserved.' }
 
-$archiveName = 'QingTie-' + $Version.Substring(1) + '-win-x64.zip'
-$releaseBase = 'https://github.com/ssstry2635/qingtie/releases/download/' + $Version
+$archiveName = 'RYClipboard-' + $Version.Substring(1) + '-win-x64.zip'
+$releaseBase = 'https://github.com/ssstry2635/ry-clipboard/releases/download/' + $Version
 $tempBase = [System.IO.Path]::GetFullPath([System.IO.Path]::GetTempPath()).TrimEnd('\') + '\'
-$workingDirectory = Join-Path $tempBase ('QingTie-install-' + [Guid]::NewGuid().ToString('N'))
+$workingDirectory = Join-Path $tempBase ('RYClipboard-install-' + [Guid]::NewGuid().ToString('N'))
 $oldProgress = $ProgressPreference
 $oldSecurityProtocol = [Net.ServicePointManager]::SecurityProtocol
 try {
@@ -65,10 +65,10 @@ try {
     }
     finally { $archive.Dispose() }
     Expand-Archive -LiteralPath $archivePath -DestinationPath $unpackDirectory
-    $candidates = @(Get-ChildItem -LiteralPath $unpackDirectory -Filter 'QingTie.exe' -Recurse -File)
-    if ($candidates.Count -ne 1) { throw 'Release must contain exactly one QingTie.exe.' }
+    $candidates = @(Get-ChildItem -LiteralPath $unpackDirectory -Filter 'RYClipboard.exe' -Recurse -File)
+    if ($candidates.Count -ne 1) { throw 'Release must contain exactly one RYClipboard.exe.' }
     $sourceDirectory = $candidates[0].DirectoryName
-    $requiredFiles = @('QingTie.exe', 'QingTie.dll', 'QingTie.deps.json', 'QingTie.runtimeconfig.json')
+    $requiredFiles = @('RYClipboard.exe', 'RYClipboard.dll', 'RYClipboard.deps.json', 'RYClipboard.runtimeconfig.json')
     foreach ($name in $requiredFiles) {
         if (-not (Test-Path -LiteralPath (Join-Path $sourceDirectory $name) -PathType Leaf)) { throw "Missing required release file: $name" }
     }
@@ -85,7 +85,7 @@ finally {
     # Only remove the GUID staging folder allocated above, never a caller-supplied installation or history folder.
     $resolvedWorking = [System.IO.Path]::GetFullPath($workingDirectory)
     if ($resolvedWorking.StartsWith($tempBase, [StringComparison]::OrdinalIgnoreCase) -and
-        [System.IO.Path]::GetFileName($resolvedWorking) -match '^QingTie-install-[a-f0-9]{32}$' -and
+        [System.IO.Path]::GetFileName($resolvedWorking) -match '^RYClipboard-install-[a-f0-9]{32}$' -and
         (Test-Path -LiteralPath $resolvedWorking)) {
         Remove-Item -LiteralPath $resolvedWorking -Recurse -Force
     }

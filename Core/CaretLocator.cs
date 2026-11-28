@@ -5,7 +5,7 @@ using System.Windows.Automation;
 using System.Windows;
 using System.Windows.Automation.Text;
 
-namespace QingTie;
+namespace RYClipboard;
 
 internal readonly record struct InputAnchor(IntPtr Window, IntPtr Focus, int X, int Y, bool HasCaret);
 

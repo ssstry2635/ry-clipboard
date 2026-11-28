@@ -13,7 +13,7 @@ using System.Windows.Media;
 using System.Windows.Threading;
 using Forms = System.Windows.Forms;
 
-namespace QingTie;
+namespace RYClipboard;
 
 public partial class MainWindow : Window, IDisposable
 {
@@ -56,8 +56,8 @@ public partial class MainWindow : Window, IDisposable
         menu.Items.Add("清空历史", null, (_, _) => Dispatcher.Invoke(ClearHistory));
         menu.Items.Add(new Forms.ToolStripSeparator());
         menu.Items.Add("退出", null, (_, _) => Dispatcher.Invoke(ExitApplication));
-        using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("QingTie.Assets.QingTie.ico");
-        tray = new Forms.NotifyIcon { Text = "青贴", Icon = stream != null ? new System.Drawing.Icon(stream) : System.Drawing.SystemIcons.Application, ContextMenuStrip = menu, Visible = true };
+        using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("RYClipboard.Assets.RYClipboard.ico");
+        tray = new Forms.NotifyIcon { Text = "RY Clipboard", Icon = stream != null ? new System.Drawing.Icon(stream) : System.Drawing.SystemIcons.Application, ContextMenuStrip = menu, Visible = true };
         tray.DoubleClick += (_, _) => Dispatcher.Invoke(ShowPicker);
         Refresh();
     }
@@ -111,7 +111,7 @@ public partial class MainWindow : Window, IDisposable
         }
         registeredOpen = key; history.Settings.OpenHotkey = key; UpdateTray(); return true;
     }
-    private void UpdateTray() => tray.Text = $"青贴 · {registeredOpen?.ToString() ?? "托盘打开"}{(clipboard?.Paused == true ? " · 已暂停" : "")}";
+    private void UpdateTray() => tray.Text = $"RY Clipboard · {registeredOpen?.ToString() ?? "托盘打开"}{(clipboard?.Paused == true ? " · 已暂停" : "")}";
 
     public async void ShowPicker() => await ShowPickerAsync();
     internal async Task ShowPickerAsync()
@@ -154,7 +154,7 @@ public partial class MainWindow : Window, IDisposable
         HeaderLabel.Text = $"剪贴板  {history.Items.Count} 条";
     }
     private void SetStatus(string text) { StatusLabel.Text = text; StatusLabel.ToolTip = text; }
-    private void Notify(string text) { SetStatus(text); tray.ShowBalloonTip(3000, "青贴", text, Forms.ToolTipIcon.Info); }
+    private void Notify(string text) { SetStatus(text); tray.ShowBalloonTip(3000, "RY Clipboard", text, Forms.ToolTipIcon.Info); }
     private void ScheduleSave() { saveTimer.Stop(); saveTimer.Start(); }
     private async Task<bool> SaveAsync()
     {
@@ -238,7 +238,7 @@ public partial class MainWindow : Window, IDisposable
         if (dialogOpen || busy) return; Hide(); dialogOpen = true;
         try
         {
-            if (MessageBox.Show("清空全部历史？系统当前剪贴板不会改变。", "青贴", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes) return;
+            if (MessageBox.Show("清空全部历史？系统当前剪贴板不会改变。", "RY Clipboard", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes) return;
             history.Items.Clear(); Refresh(); saveTimer.Stop();
             if (await SaveAsync())
             {

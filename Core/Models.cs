@@ -5,7 +5,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text.Json.Serialization;
 
-namespace QingTie;
+namespace RYClipboard;
 
 public sealed class ClipItem : INotifyPropertyChanged
 {

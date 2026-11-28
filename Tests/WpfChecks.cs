@@ -3,7 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using QingTie;
+using RYClipboard;
 
 internal static class WpfChecks
 {
@@ -38,7 +38,7 @@ internal static class WpfChecks
                 view.Measure(new Size(300, 155)); view.Arrange(new Rect(0, 0, 300, 155)); view.UpdateLayout();
                 var bitmap = new RenderTargetBitmap(600, 310, 192, 192, PixelFormats.Pbgra32); bitmap.Render(view);
                 var encoder = new PngBitmapEncoder(); encoder.Frames.Add(BitmapFrame.Create(bitmap));
-                var path = Path.GetFullPath("artifacts/QingTie-preview.png"); Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+                var path = Path.GetFullPath("artifacts/RYClipboard-preview.png"); Directory.CreateDirectory(Path.GetDirectoryName(path)!);
                 using (var output = File.Create(path)) encoder.Save(output);
                 Console.WriteLine("UI preview: " + path);
                 app.Shutdown(); Console.WriteLine("7 UI checks passed.");

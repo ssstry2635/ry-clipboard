@@ -6,7 +6,7 @@ using System.Threading;
 using System.Windows;
 using System.Windows.Threading;
 
-namespace QingTie;
+namespace RYClipboard;
 
 public partial class App : Application
 {
@@ -26,6 +26,7 @@ public partial class App : Application
             var args = Environment.GetCommandLineArgs();
             var index = Array.IndexOf(args, "--data-dir");
             return index >= 0 && index + 1 < args.Length ? Path.GetFullPath(args[index + 1])
+                // Preserve the existing encrypted store when upgrading from the former product name.
                 : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "QingTie");
         }
     }
@@ -36,6 +37,7 @@ public partial class App : Application
         try
         {
             var identity = WindowsIdentity.GetCurrent().User?.Value ?? Environment.UserName;
+            // Share the existing coordination name so old/new builds cannot record or paste concurrently.
             var name = @"Local\QingTie." + identity;
             mutex = new Mutex(false, name);
             try { ownsMutex = mutex.WaitOne(0); } catch (AbandonedMutexException) { ownsMutex = true; }
@@ -53,7 +55,7 @@ public partial class App : Application
         catch (Exception error)
         {
             Trace("Startup error " + error);
-            MessageBox.Show($"青贴启动失败（{error.GetType().Name}）。请确认程序目录完整、当前账户可写入本地应用数据目录。", "青贴", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show($"RY Clipboard启动失败（{error.GetType().Name}）。请确认程序目录完整、当前账户可写入本地应用数据目录。", "RY Clipboard", MessageBoxButton.OK, MessageBoxImage.Error);
             Shutdown(1);
         }
     }
@@ -72,7 +74,7 @@ public partial class App : Application
         if (e.Exception is System.Runtime.InteropServices.ExternalException or IOException)
         {
             e.Handled = true;
-            MessageBox.Show("操作暂未完成，请重试。若持续出现，请退出后重新打开青贴。", "青贴", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show("操作暂未完成，请重试。若持续出现，请退出后重新打开RY Clipboard。", "RY Clipboard", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
     protected override void OnExit(ExitEventArgs e)

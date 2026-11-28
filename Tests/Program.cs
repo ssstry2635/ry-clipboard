@@ -1,4 +1,4 @@
-using QingTie;
+using RYClipboard;
 using System.IO;
 using System.Security.Cryptography;
 
@@ -39,14 +39,14 @@ normalized.Normalize();
 Check(normalized.HistoryLimit == 50 && normalized.RetentionDays == 30 && normalized.OpenHotkey.IsValid && normalized.ExcludedApps == "", "Normalize malformed settings");
 Check(!new Hotkey(0, 0x56).IsValid && !new Hotkey(8, 0x56).IsValid && new Hotkey(6, 0x78).IsValid, "Validate shortcut modifiers");
 Check(new Hotkey(3, 0x56).ToString() == "Ctrl + Alt + V", "Shortcut presentation");
-var secret = System.Text.Encoding.UTF8.GetBytes("青贴 encryption roundtrip 😀");
+var secret = System.Text.Encoding.UTF8.GetBytes("RY Clipboard encryption roundtrip 😀");
 var encrypted = UserEncryption.Protect(secret);
 Check(!encrypted.SequenceEqual(secret) && UserEncryption.Unprotect(encrypted).SequenceEqual(secret), "Windows current-user encryption roundtrip");
 encrypted[^1] ^= 0x4f;
 bool tamperRejected = false;
 try { UserEncryption.Unprotect(encrypted); } catch (CryptographicException) { tamperRejected = true; }
 Check(tamperRejected, "Reject tampered encrypted data");
-var root = Path.Combine(Path.GetTempPath(), "QingTie-tests-" + Guid.NewGuid().ToString("N"));
+var root = Path.Combine(Path.GetTempPath(), "RYClipboard-tests-" + Guid.NewGuid().ToString("N"));
 try
 {
     var store = new EncryptedStore(root);

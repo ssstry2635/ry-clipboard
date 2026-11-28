@@ -6,7 +6,7 @@ using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
-using QingTie;
+using RYClipboard;
 
 // These tests launch a dedicated fixture editor. Assertions inspect what the editor actually received,
 // not just clipboard contents or a successful SendInput return value.
@@ -22,7 +22,7 @@ internal static class DesktopChecks
             var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
             var window = new MainWindow(Path.GetFullPath("artifacts/integration-test-data")); app.MainWindow = window;
             window.History.Items.Clear(); window.InitializeServices();
-            var controller = new Window { Title = "青贴回归测试", Width = 280, Height = 100, WindowStartupLocation = WindowStartupLocation.CenterScreen,
+            var controller = new Window { Title = "RY Clipboard回归测试", Width = 280, Height = 100, WindowStartupLocation = WindowStartupLocation.CenterScreen,
                 Content = new TextBlock { Text = "仅使用专用输入框验证粘贴…", Margin = new Thickness(12) } };
             controller.Show();
             app.Dispatcher.BeginInvoke(async () =>
@@ -40,8 +40,8 @@ internal static class DesktopChecks
     }
     private static async Task Verify(MainWindow picker)
     {
-        var pipeName = "QingTie-test-" + Guid.NewGuid().ToString("N");
-        var executable = Path.GetFullPath("Tests/Target/bin/Release/net10.0-windows/QingTie.Target.exe");
+        var pipeName = "RYClipboard-test-" + Guid.NewGuid().ToString("N");
+        var executable = Path.GetFullPath("Tests/Target/bin/Release/net10.0-windows/RYClipboard.Target.exe");
         using var process = Process.Start(new ProcessStartInfo(executable) { ArgumentList = { "--pipe", pipeName, "--generic" } })!;
         using var pipe = new NamedPipeClientStream(".", pipeName, PipeDirection.InOut, PipeOptions.Asynchronous);
         await pipe.ConnectAsync(7000);

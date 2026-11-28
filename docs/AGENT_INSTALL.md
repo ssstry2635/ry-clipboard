@@ -1,12 +1,12 @@
 # 给 AI agent 的安装与使用指南
 
-青贴是 Windows 桌面程序，不是 MCP 服务、浏览器扩展或无界面粘贴 API。Agent 可以帮助用户安装、启动和验证它；日常交互由全局快捷键和小浮框完成。
+RY Clipboard是 Windows 桌面程序，不是 MCP 服务、浏览器扩展或无界面粘贴 API。Agent 可以帮助用户安装、启动和验证它；日常交互由全局快捷键和小浮框完成。
 
-仓库：<https://github.com/ssstry2635/qingtie>
+仓库：<https://github.com/ssstry2635/ry-clipboard>
 
 ## 用户可以直接复制给 agent 的任务
 
-> 请从 https://github.com/ssstry2635/qingtie 安装青贴 v2.0.0。先阅读 README 和 docs/AGENT_INSTALL.md，检查 Windows x64 和 .NET Desktop Runtime 10；下载对应 Release 并校验 SHA-256，安装到当前用户目录后后台启动。保留已有剪贴板历史，不开启开机启动、不更改系统安全设置。告诉我实际快捷键和退出方法。若要测试，只使用专用测试文本和测试输入框。
+> 请从 https://github.com/ssstry2635/ry-clipboard 安装RY Clipboard v2.0.1。先阅读 README 和 docs/AGENT_INSTALL.md，检查 Windows x64 和 .NET Desktop Runtime 10；下载对应 Release 并校验 SHA-256，安装到当前用户目录后后台启动。保留已有剪贴板历史，不开启开机启动、不更改系统安全设置。告诉我实际快捷键和退出方法。若要测试，只使用专用测试文本和测试输入框。
 
 ## 1. 检查环境
 
@@ -23,29 +23,29 @@ dotnet --list-runtimes
 
 ## 2. 安装已发布版本
 
-普通用户从 [Release](https://github.com/ssstry2635/qingtie/releases/tag/v2.0.0) 下载：
+普通用户从 [Release](https://github.com/ssstry2635/ry-clipboard/releases/tag/v2.0.1) 下载：
 
-- `QingTie-2.0.0-win-x64.zip`
+- `RYClipboard-2.0.1-win-x64.zip`
 - `SHA256SUMS.txt`
 
 安装脚本不需要 SDK。先获取并审阅脚本，再运行，不要把下载的内容直接管道给 `Invoke-Expression`：
 
 ```powershell
-git clone https://github.com/ssstry2635/qingtie.git
-powershell -NoProfile -ExecutionPolicy Bypass -File .\qingtie\tools\Install-QingTie.ps1 -Version v2.0.0 -Launch
+git clone https://github.com/ssstry2635/ry-clipboard.git
+powershell -NoProfile -ExecutionPolicy Bypass -File .\ry-clipboard\tools\Install-RYClipboard.ps1 -Version v2.0.1 -Launch
 ```
 
-默认目录为 `%LOCALAPPDATA%\Programs\QingTie`。需要改路径时传 `-InstallDirectory 'D:\Apps\QingTie'`。不带 `-Launch` 只安装，不启动。执行策略参数只影响当前进程。
+默认目录为 `%LOCALAPPDATA%\Programs\RYClipboard`。需要改路径时传 `-InstallDirectory 'D:\Apps\RYClipboard'`。不带 `-Launch` 只安装，不启动。执行策略参数只影响当前进程。
 
 脚本会下载固定版本、核对 Release 中提供的 SHA-256、检查压缩包路径和必需文件，再复制应用文件。校验用于发现损坏或与同一 Release 校验文件不一致的下载；不是代码签名或独立来源的信任证明。现有程序运行时脚本会停止安装并提示先从托盘退出，不会强杀进程或删除历史。
 
-也可以手动解压，把整个包含 `QingTie.exe`、`QingTie.dll`、`QingTie.deps.json`、`QingTie.runtimeconfig.json` 的文件夹放到固定位置。不要只复制 EXE。
+也可以手动解压，把整个包含 `RYClipboard.exe`、`RYClipboard.dll`、`RYClipboard.deps.json`、`RYClipboard.runtimeconfig.json` 的文件夹放到固定位置。不要只复制 EXE。
 
 ## 3. 启动与日常使用
 
 ```powershell
-$qingTieExe = Join-Path $env:LOCALAPPDATA 'Programs\QingTie\QingTie.exe'
-Start-Process -FilePath $qingTieExe -ArgumentList '--background' -WindowStyle Hidden
+$ryClipboardExe = Join-Path $env:LOCALAPPDATA 'Programs\RYClipboard\RYClipboard.exe'
+Start-Process -FilePath $ryClipboardExe -ArgumentList '--background' -WindowStyle Hidden
 ```
 
 1. 程序启动后，复制不同的文本 A、B、C。
@@ -56,7 +56,7 @@ Start-Process -FilePath $qingTieExe -ArgumentList '--background' -WindowStyle Hi
 
 快捷键被占用时会尝试备用组合，实际快捷键在托盘提示中。不要未经检查就告诉用户一定是默认组合。可以在设置中修改呼出快捷键。旧版本的 `Ctrl + Alt + B` 队列功能已移除。
 
-程序不能公开读取输入光标时会退到鼠标位置；屏幕左侧空间不足时放右侧。管理员应用和特殊编辑器可能拒绝自动粘贴，此时可使用已写入的选中文本手动 `Ctrl + V`。不要通过提升青贴权限或修改 Windows 安全设置来自动规避限制。
+程序不能公开读取输入光标时会退到鼠标位置；屏幕左侧空间不足时放右侧。管理员应用和特殊编辑器可能拒绝自动粘贴，此时可使用已写入的选中文本手动 `Ctrl + V`。不要通过提升RY Clipboard权限或修改 Windows 安全设置来自动规避限制。
 
 ## 4. 验收要看真正的输入结果
 
@@ -72,6 +72,8 @@ Start-Process -FilePath $qingTieExe -ArgumentList '--background' -WindowStyle Hi
 
 ## 5. 更新、卸载与数据
 
+从改名前的版本升级时，先退出旧的 `QingTie.exe`，再启动新的 `RYClipboard.exe`。历史目录及单实例标识保留兼容；如果曾开启开机启动，更新后在设置里重新保存一次，以更新启动路径。
+
 - 更新前从托盘选择退出；用新版本的完整文件夹替换应用文件。不要删除 `%LOCALAPPDATA%\QingTie`，它是历史目录。
 - 开机启动默认关闭。仅在用户要求时开启；移动路径后重新保存开机启动设置。
 - 卸载时先在设置里关闭开机启动，再退出程序，移除安装目录。保留历史，除非用户要求一起删除。
@@ -86,4 +88,4 @@ Start-Process -FilePath $qingTieExe -ArgumentList '--background' -WindowStyle Hi
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
-输出在 `发布\青贴`。先读根目录 [AGENTS.md](../AGENTS.md)，遵循小框交互、焦点恢复、实际粘贴回归及隐私约定。
+输出在 `发布\RYClipboard`。先读根目录 [AGENTS.md](../AGENTS.md)，遵循小框交互、焦点恢复、实际粘贴回归及隐私约定。

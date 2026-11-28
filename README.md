@@ -1,33 +1,35 @@
-# 青贴 QingTie
+# RY Clipboard
 
 一个黑底白字、可拖动的 Windows 剪贴板小框。只显示历史文本，单击或回车直接粘贴。
 
+项目及产品现名为 **RY Clipboard**，当前版本为 **2.0.1**。从旧版升级时先退出旧程序；历史目录沿用 `%LOCALAPPDATA%\QingTie`，改名不会重置历史记录。
+
 适合填写表单、整理资料、回复消息等需要反复粘贴几段文本的场景。使用原生 WPF / .NET 实现，免安装，无第三方界面框架。
 
-![黑底白字的青贴历史小框](docs/images/qingtie.png)
+![黑底白字的 RY Clipboard 历史小框](docs/images/ry-clipboard.png)
 
-**[下载最新版](https://github.com/ssstry2635/qingtie/releases/latest)** · **[给 agent 的安装与使用指南](docs/AGENT_INSTALL.md)** · **[开发约定](AGENTS.md)**
+**[下载最新版](https://github.com/ssstry2635/ry-clipboard/releases/latest)** · **[给 agent 的安装与使用指南](docs/AGENT_INSTALL.md)** · **[开发约定](AGENTS.md)**
 
 ## 下载与安装
 
 1. 系统要求：Windows 10 / 11 x64，以及 [.NET Desktop Runtime 10 x64](https://dotnet.microsoft.com/zh-cn/download/dotnet/10.0)。普通使用不需要 SDK。
-2. 打开 [Releases](https://github.com/ssstry2635/qingtie/releases)，下载 `QingTie-2.0.0-win-x64.zip` 和可选的 `SHA256SUMS.txt` 校验文件。
-3. 解压到固定文件夹，保留全部文件，双击 `QingTie.exe`。程序常驻系统托盘。
+2. 打开 [Releases](https://github.com/ssstry2635/ry-clipboard/releases)，下载 `RYClipboard-2.0.1-win-x64.zip` 和可选的 `SHA256SUMS.txt` 校验文件。
+3. 解压到固定文件夹，保留全部文件，双击 `RYClipboard.exe`。程序常驻系统托盘。
 
 压缩包不包含 .NET 运行时；应用文件约 250 KB，不代表运行时体积或内存占用。缺少运行环境时，请从上方微软链接安装 **Windows Desktop Runtime** 的 x64 版本。
 
 Agent 可以阅读 [专用指南](docs/AGENT_INSTALL.md)，或审阅后使用仓库中的安装脚本：
 
 ```powershell
-git clone https://github.com/ssstry2635/qingtie.git
-powershell -NoProfile -ExecutionPolicy Bypass -File .\qingtie\tools\Install-QingTie.ps1 -Version v2.0.0 -Launch
+git clone https://github.com/ssstry2635/ry-clipboard.git
+powershell -NoProfile -ExecutionPolicy Bypass -File .\ry-clipboard\tools\Install-RYClipboard.ps1 -Version v2.0.1 -Launch
 ```
 
 该命令只为此次 PowerShell 进程指定执行策略，不会修改系统的执行策略设置。安装脚本下载固定版本的 Release、核对 SHA-256，并复制到当前用户的程序目录；不会安装 .NET、开启开机启动或要求管理员权限。
 
 ## 使用
 
-运行解压目录中的 `QingTie.exe`，或源码构建后的 `发布/青贴/QingTie.exe`。
+运行解压目录中的 `RYClipboard.exe`，或源码构建后的 `发布/RYClipboard/RYClipboard.exe`。
 
 1. 在任意软件中依次复制几段文字。
 2. 把输入光标放在要粘贴的位置，按 **Ctrl + Alt + V**。
@@ -62,7 +64,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\qingtie\tools\Install-Qing
 
 ## 发布与开发
 
-支持 Windows 10 / 11 x64，需要 [.NET Desktop Runtime 10 x64](https://dotnet.microsoft.com/zh-cn/download/dotnet/10.0)。免安装，移动时请保留整个“青贴”文件夹。开机启动默认关闭；开启后若移动程序，请重新保存开机启动设置。
+支持 Windows 10 / 11 x64，需要 [.NET Desktop Runtime 10 x64](https://dotnet.microsoft.com/zh-cn/download/dotnet/10.0)。免安装，移动时请保留整个“RY Clipboard”文件夹。开机启动默认关闭；开启后若移动程序，请重新保存开机启动设置。
 
 使用 .NET SDK 10 编译：
 
@@ -70,9 +72,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\qingtie\tools\Install-Qing
 .\build.ps1
 ```
 
-输出 `发布/青贴/QingTie.exe` 和 `发布/青贴-2.0.0-win-x64.zip`。自动数据与界面检查结果在 `artifacts/verification.txt`，预览在 `artifacts/QingTie-preview.png`。
+输出 `发布/RYClipboard/RYClipboard.exe` 和 `发布/RYClipboard-2.0.1-win-x64.zip`。自动数据与界面检查结果在 `artifacts/verification.txt`，预览在 `artifacts/RYClipboard-preview.png`。
 
-实际桌面回归入口为 `Tests/DesktopRunner/DesktopRunner.csproj`，需要先编译 `Tests/Target`。回归测试只使用独立的测试数据目录和专用输入框，测试全局快捷键、光标左侧定位、上下选择、回车粘贴较早条目、鼠标单击粘贴中间条目、多行 Unicode 原位置插入、避免自身粘贴重排历史、排除标记和拖动。该测试需要可交互的桌面；后台终端没有前台权限时，可把“青贴 · 粘贴验证靶场”激活后继续。结果在 `artifacts/desktop-verification.txt`。
+实际桌面回归入口为 `Tests/DesktopRunner/DesktopRunner.csproj`，需要先编译 `Tests/Target`。回归测试只使用独立的测试数据目录和专用输入框，测试全局快捷键、光标左侧定位、上下选择、回车粘贴较早条目、鼠标单击粘贴中间条目、多行 Unicode 原位置插入、避免自身粘贴重排历史、排除标记和拖动。该测试需要可交互的桌面；后台终端没有前台权限时，可把“RY Clipboard · 粘贴验证靶场”激活后继续。结果在 `artifacts/desktop-verification.txt`。
 
 详细构建、回归与隐私约定见 [AGENTS.md](AGENTS.md)。`artifacts/`、所有 `bin/obj`、本地历史与日志都被 Git 忽略。二进制包通过 Release 分发，不提交到源码仓库。
 

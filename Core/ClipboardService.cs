@@ -8,7 +8,7 @@ using System.Windows;
 using System.Windows.Threading;
 using System.Text;
 
-namespace QingTie;
+namespace RYClipboard;
 
 internal sealed class ClipboardService : IDisposable
 {

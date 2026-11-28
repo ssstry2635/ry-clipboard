@@ -13,9 +13,9 @@ internal static class Program
     [STAThread] private static void Main(string[] args)
     {
         ApplicationConfiguration.Initialize();
-        var form = new Form { Text = "青贴 · 粘贴验证靶场", Size = new Size(660, 460), StartPosition = FormStartPosition.CenterScreen };
+        var form = new Form { Text = "RY Clipboard · 粘贴验证靶场", Size = new Size(660, 460), StartPosition = FormStartPosition.CenterScreen };
         var stack = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 100, Padding = new Padding(12), WrapContents = true };
-        foreach (var pair in new[] { ("复制 A", "青贴测试 A：你好，Windows！"), ("复制 B", "青贴测试 B：多项重复粘贴。"), ("复制多行", "第一行\r\n第二行\r\n  保留空格 😀") })
+        foreach (var pair in new[] { ("复制 A", "RY Clipboard测试 A：你好，Windows！"), ("复制 B", "RY Clipboard测试 B：多项重复粘贴。"), ("复制多行", "第一行\r\n第二行\r\n  保留空格 😀") })
         {
             var button = new Button { Text = pair.Item1, AutoSize = true, Height = 36 };
             button.Click += (_, _) => Clipboard.SetText(pair.Item2);
@@ -24,7 +24,7 @@ internal static class Program
         var secret = new Button { Text = "复制排除标记", AutoSize = true, Height = 36 };
         secret.Click += (_, _) => { var data = new DataObject(); data.SetText("不应出现的排除标记测试"); data.SetData("CanIncludeInClipboardHistory", new MemoryStream(new byte[4])); Clipboard.SetDataObject(data, true); };
         stack.Controls.Add(secret);
-        var bottom = new Label { Text = "在下面输入框呼出青贴，并验证普通粘贴 / 合并 / 队列。", Dock = DockStyle.Bottom, Height = 35 };
+        var bottom = new Label { Text = "在下面输入框呼出RY Clipboard，并验证普通粘贴 / 合并 / 队列。", Dock = DockStyle.Bottom, Height = 35 };
         TextBoxBase input = Array.IndexOf(args, "--generic") >= 0 ? new RichTextBox() : new TextBox { AcceptsReturn = true, ScrollBars = ScrollBars.Vertical };
         input.Multiline = true; input.Dock = DockStyle.Fill; input.AcceptsTab = true;
         input.AccessibleName = "粘贴结果输入框"; input.Font = new Font("Microsoft YaHei UI", 14);
